@@ -1,25 +1,19 @@
-# CineDay
+# CineDay 2.0
 
-Polski kalendarz filmowy. Aplikacja statyczna, bez instalowania pakietów, serwera i konta.
+## Aktualizacja GitHub Pages
+Podmień `index.html` w głównym katalogu obecnego repozytorium. To samodzielny plik zawierający cały kod. Nie zmieniaj adresu strony, jeśli chcesz zachować poprzednie plany. Przed aktualizacją możesz wykonać eksport w ustawieniach. Zapis lokalny używa tego samego klucza `kinoplan-v1` co poprzednia wersja. Nie przechodzi między różnymi domenami, przeglądarkami lub trybem prywatnym. 
 
-## Publikacja na GitHub Pages
+## Dni wolne
+Maratony → wybierz serię → ustaw dzień startu → Dni bez filmów → wybierz datę → Pomiń dzień. Daty pozostają w tej przeglądarce. Kliknięcie daty z × usuwa wyjątek. Ustawienie dotyczy nowych maratonów; już zapisane seanse możesz edytować ręcznie.
 
-1. Utwórz publiczne repozytorium `cineday` na https://github.com/new.
-2. Rozpakuj ZIP. Prześlij **zawartość** archiwum do głównego katalogu repozytorium: `index.html`, `style.css`, `navigation.js`, `app.js`, `icon.svg`, `manifest.webmanifest`, `README.md`. Nie umieszczaj ich w dodatkowym podfolderze. Plik `.nojekyll` jest opcjonalny.
-3. Zatwierdź pliki (Commit changes).
-4. Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, folder: /(root) → Save.
-5. Po opublikowaniu GitHub pokaże właściwy adres w Settings → Pages. Będzie podobny do `https://NAZWA.github.io/cineday/`.
-6. Otwórz adres w Safari lub Chrome, nie w podglądzie kodu na GitHub ani w podglądzie aplikacji Pliki. Na iPadzie możesz użyć Udostępnij → Dodaj do ekranu początkowego.
+## Dostępność platform
+Ustawienia → Rozszerzona baza filmów TMDB → wklej własny klucz API v3 lub token odczytu. https://www.themoviedb.org/settings/api. Klucz pozostaje w przeglądarce, nie umieszczaj go w publicznym repozytorium. Wybierz film i platformę. W maratonach wybór platformy dla serii uruchamia weryfikację poszczególnych filmów. Możesz także użyć przycisku Sprawdź wszystkie platformy. Wyniki są danymi JustWatch przez TMDB dla Polski, nie gwarantują aktualności katalogu. Brak danych nie jest potwierdzeniem niedostępności. Bez klucza można otworzyć wyszukiwanie JustWatch.
 
-## Funkcje
-- Kalendarz, seanse i ich edycja, godzina zakończenia (również po północy), przekąski, platformy, oznaczanie obejrzanych, ostrzeżenia o nakładaniu seansów.
-- 15 gotowych maratonów; wybór części i platform osobno; rozłożenie na dni.
-- Lokalna baza filmów + wyszukiwanie iTunes Search API bez klucza. Katalog Apple nie obejmuje wszystkich filmów. Ręczne wprowadzanie tytułu i czasu zawsze dostępne.
-- Aktualną dostępność w Polsce można sprawdzić linkiem do wyszukania filmu w JustWatch. Lista platform do wyboru nie jest potwierdzeniem dostępności filmu.
-- Opcjonalny własny klucz/token odczytu TMDB w ustawieniach rozszerza wyszukiwanie i pozwala wyświetlać oferty JustWatch bezpośrednio w aplikacji. Klucz jest przechowywany tylko w bieżącej stronie; nie umieszczaj go w publicznym repozytorium. Nie ma po stronie klienta sposobu na ukrycie wspólnego klucza API.
-- Dane planów pozostają lokalnie w przeglądarce. Nie synchronizują się automatycznie między urządzeniami; użyj eksportu/importu JSON. Można importować plany z KinoPlan.
+## Konta Supabase – projekt już wpisany do index.html
+1. Otwórz istniejący projekt Supabase. W SQL Editor → New query wklej `supabase.sql` i kliknij Run.
+2. W Authentication → URL Configuration ustaw Site URL na opublikowany adres GitHub Pages i dodaj go do Redirect URLs. Upewnij się, że Email provider jest włączony. Pozostaw włączone potwierdzenie adresu e-mail.
+3. Podmień `index.html` na GitHub. Projekt URL i publiczny klucz są już wpisane. Nie używaj klucza secret ani service_role.
+4. W aplikacji otwórz Ustawienia → Konto CineDay. Połączenie uruchamia się automatycznie.
+5. Załóż konto, potwierdź e-mail i zaloguj się. Jeśli to pierwsze logowanie, aplikacja może zaproponować skopiowanie lokalnych planów do nowego konta. Status informuje, czy zapis dotarł do chmury. Dni wolne oraz klucz TMDB pozostają lokalne; seanse zsynchronizują się z kontem. Przed zmianą urządzenia upewnij się, że widzisz komunikat o zapisaniu w chmurze. W razie konfliktu wersji użyj Synchronizuj i wybierz właściwą kopię. 
 
-## Weryfikacja
-Sprawdzono składnię JavaScript przez Node oraz logikę w Chromium w trzech rozmiarach ekranu (390×844, 820×1180, 1280×800), w tym cztery zakładki, seans po północy, edycję, przekąski, platformy, oznaczanie obejrzanych, zapis do testowej pamięci lokalnej i maratony. Test przeglądarkowy załadował pliki bezpośrednio do strony testowej; rzeczywisty hosting i zewnętrzne API nie zostały przetestowane z powodu ograniczeń sieci środowiska. Nie testowano fizycznego iPada ani Safari.
-
-Źródła katalogu: Apple iTunes Search API, opcjonalnie TMDB. CineDay korzysta z TMDB API, ale nie jest zatwierdzony ani certyfikowany przez TMDB. Dane dostępności z JustWatch za pośrednictwem TMDB. Czasy filmów w gotowych seriach są orientacyjne i zależą od wersji filmu.
+Testy: interfejs Chromium z symulowaną pamięcią lokalną, klasyfikacja ofert na przykładowych danych, pomijanie dni i przejście przez północ. Nie testowano połączeń z rzeczywistymi projektami Supabase/TMDB ani Safari na iPadzie. Konfiguracja Supabase używa biblioteki pobieranej przez CDN; bez konta aplikacja nie potrzebuje tej biblioteki.
